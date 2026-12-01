@@ -1,0 +1,8 @@
+# CPU smoke test on the images present locally (seed 1 has downloaded train, val and test references)
+run: smoke_kadid
+device: cpu
+data: {dataset: kadid, seed: 1, allow_missing: true, max_train: 48, max_test: 16, num_workers: 0}
+model: {backbone: resnet50, pretrained: true, freeze_stages: 1, pooling: uniform, psi_norm: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 2, items_per_epoch: 16, clean_source: kadid_train_refs}
+train: {epochs: 2, batch_size: 4, max_steps_per_epoch: 4, amp: true, seed: 0}

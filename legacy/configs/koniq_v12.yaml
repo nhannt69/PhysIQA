@@ -1,0 +1,11 @@
+# KonIQ v12 (= v11 + logit floor 0.1 on the softplus channels, as in v7): end-to-end joint training (koniq_v7 recipe) with the signed photometric module (global analytic u,
+# content reference u0, learned JND tolerance). Paired loss skips the signed factors (their coordinate is analytic).
+run: koniq_v12_s01
+data: {dataset: koniq, koniq_split_col: seed01, num_workers: 6}
+model: {backbone: convnext_tiny, pretrained: true, freeze_stages: 1, pooling: uniform, r_max: 0.5, psi_norm: true, photostats: true,
+        signed_photo: true, signed_global: true, signed_tol: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 8, items_per_epoch: 6000, clean_source: koniq_train_hq, koniq_hq_n: 1500,
+        pair_source: koniq_train, pair_split_col: seed01, pair_items: 6000, pair_batch_size: 8}
+train: {epochs: 15, batch_size: 16, lr_backbone: 2.0e-5, lr_heads: 2.0e-4, amp: true, seed: 1}
+loss: {factor_pair: 1.0, logit_floor: 0.1, ref_invariance: 0.1}

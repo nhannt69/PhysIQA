@@ -1,0 +1,7 @@
+# KADID-10k, reference-disjoint 80/20 split (seed = data.seed, 0..9); 5 train refs held out as val
+run: kadid_s0
+data: {dataset: kadid, seed: 0, num_workers: 5}
+model: {backbone: resnet50, pretrained: true, freeze_stages: 1, pooling: uniform, r_max: 0.5, psi_norm: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 8, items_per_epoch: 4000, clean_source: kadid_train_refs}
+train: {epochs: 30, batch_size: 16, lr_backbone: 2.0e-5, lr_heads: 2.0e-4, amp: true, seed: 0}

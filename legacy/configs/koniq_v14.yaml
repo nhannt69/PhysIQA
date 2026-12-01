@@ -1,0 +1,12 @@
+# KonIQ v14 = v13 + dominant-factor ranking loss on the auxiliary KADID batches (single known factor at level >= 3):
+# I_k* must exceed every other I_j by a margin, which calibrates the cross-factor scale of the contributions and
+# targets single-image cause attribution (no reference at test time).
+run: koniq_v14_s01
+data: {dataset: koniq, koniq_split_col: seed01, num_workers: 6, aux_kadid: true, aux_kadid_seed: 0, aux_kadid_weight: 0.5}
+model: {backbone: convnext_tiny, pretrained: true, freeze_stages: 1, pooling: uniform, r_max: 0.5, psi_norm: true, photostats: true,
+        signed_photo: true, signed_global: true, signed_tol: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 8, items_per_epoch: 6000, clean_source: koniq_train_hq, koniq_hq_n: 1500,
+        pair_source: koniq_train, pair_split_col: seed01, pair_items: 6000, pair_batch_size: 8}
+train: {epochs: 15, batch_size: 16, lr_backbone: 2.0e-5, lr_heads: 2.0e-4, amp: true, seed: 1}
+loss: {factor_pair: 1.0, logit_floor: 0.1, ref_invariance: 0.1, dominant: 2.0, dom_margin: 0.02, dom_min_level: 3}

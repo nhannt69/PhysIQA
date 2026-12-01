@@ -1,0 +1,9 @@
+# v7: kadid_hq + photometric statistics branch + paired loss on authentic KonIQ bases (train fold seed01) + logit floor
+run: kadid_v7_s0
+data: {dataset: kadid, seed: 0, num_workers: 5}
+model: {backbone: convnext_tiny, pretrained: true, freeze_stages: 1, pooling: uniform, r_max: 0.5, psi_norm: true, photostats: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 8, items_per_epoch: 8000, clean_source: kadid_train_refs+koniq_hq, koniq_hq_n: 1500,
+        pair_source: koniq_train, pair_split_col: seed01, pair_items: 8000, pair_batch_size: 8}
+train: {epochs: 15, batch_size: 16, lr_backbone: 2.0e-5, lr_heads: 2.0e-4, amp: true, seed: 0}
+loss: {factor_pair: 1.0, logit_floor: 0.1}

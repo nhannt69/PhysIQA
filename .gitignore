@@ -1,0 +1,30 @@
+# checkpoints and weights
+checkpoints/
+ckpt/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# data and outputs
+datasets/
+data/
+results/
+logs/
+outputs/
+analysis/**/*.csv
+analysis/**/*.npz
+analysis/**/*.npy
+analysis/**/*.pkl
+analysis/**/*.png
+analysis/**/*.pdf
+*.out
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+# tools
+_agentbus/
+.vscode/
+.idea/
+.env

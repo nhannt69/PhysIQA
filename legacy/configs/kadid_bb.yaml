@@ -1,0 +1,8 @@
+# Same-backbone black-box control: global-pool MLP head only (no factors, no synthetic set, no residual bound/penalty)
+run: kadid_bb_s0
+data: {dataset: kadid, seed: 0, num_workers: 5}
+model: {backbone: resnet50, pretrained: true, freeze_stages: 1, pooling: uniform, blackbox: true, r_max: 5.0,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: false}
+train: {epochs: 15, batch_size: 16, lr_backbone: 2.0e-5, lr_heads: 2.0e-4, amp: true, seed: 0}
+loss: {residual: 0.0, factor_rank: 0.0, factor_abs: 0.0, factor_absent: 0.0, factor_synth: 0.0, w_invariance: 0.0, w_norm: 0.0}

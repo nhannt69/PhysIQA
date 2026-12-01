@@ -1,0 +1,11 @@
+# KonIQ v8 stage C: backbone, reduce, theta_head, ps_head frozen from stage B (paired identification, head-only);
+# only w_head, psi, b, g, r_head are refit on MOS. Theta identification therefore cannot be traded for MOS fit.
+run: koniq_v8c_s01
+data: {dataset: koniq, koniq_split_col: seed01, num_workers: 6}
+model: {backbone: convnext_tiny, pretrained: false, freeze_stages: 1, pooling: uniform, r_max: 0.5, psi_norm: true, photostats: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: false}
+train: {epochs: 5, batch_size: 16, lr_backbone: 0.0, lr_heads: 2.0e-4, amp: true, seed: 1,
+        init_from: "checkpoints/koniq_v7_s01_pairft_ps/last.pt",
+        freeze: [backbone, reduce, theta_head, ps_head]}
+loss: {factor_synth: 0.0, factor_rank: 0.0, factor_abs: 0.0, factor_absent: 0.0, w_invariance: 0.0, factor_pair: 0.0, logit_floor: 0.0}

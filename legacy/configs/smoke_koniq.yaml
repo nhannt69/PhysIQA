@@ -1,0 +1,7 @@
+run: smoke_koniq
+device: cpu
+data: {dataset: koniq, koniq_split_col: seed01, allow_missing: true, max_train: 48, max_test: 16, num_workers: 0}
+model: {backbone: resnet50, pretrained: true, freeze_stages: 1, pooling: saliency, psi_norm: true,
+        factors: [noise, blur, compression, under, over, contrast, saturation, pixelate, sharpen, color_shift]}
+synth: {enabled: true, batch_size: 2, items_per_epoch: 16, clean_source: kadid_all_refs}
+train: {epochs: 2, batch_size: 4, max_steps_per_epoch: 4, amp: true, seed: 0}
