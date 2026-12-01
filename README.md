@@ -1,6 +1,6 @@
 # PhysIQA
 
-**PhysIQA: Degradation-Aware and Interpretable Blind Image Quality Assessment via Physical Factor Measurement**
+**PhysIQA: Degradation-Aware and Interpretable Blind Image Quality Assessment via Physical Factor Estimation**
 (IEEE Transactions on Multimedia, under review)
 
 PhysIQA is a blind image quality assessment (BIQA) model whose score is, by construction, a monotone and separable
@@ -188,7 +188,7 @@ paper. No weights are stored in this repository.
 
 ```bibtex
 @article{physiqa,
-  title   = {PhysIQA: Degradation-Aware and Interpretable Blind Image Quality Assessment via Physical Factor Measurement},
+  title   = {PhysIQA: Degradation-Aware and Interpretable Blind Image Quality Assessment via Physical Factor Estimation},
   author  = {Anonymous},
   journal = {IEEE Transactions on Multimedia},
   note    = {under review},
